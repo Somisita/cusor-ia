@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      Universidad: Sistema de Preparación - University-Prep-System
+      Este documento define la estructura principal de la SPA.
+      Toda la lógica se encuentra separada en js/app.js
+      y los estilos en assets/styles.css, siguiendo una arquitectura limpia
+      y modular para facilitar la escalabilidad y el mantenimiento.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>University Prep System</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <!--
+      Encabezado principal de la aplicación.
+      Muestra el nombre del sistema y una breve descripción del objetivo.
+    -->
+    <header class="ups-header">
+      <div class="ups-header__branding">
+        <h1 class="ups-header__title">University Prep System</h1>
+        <p class="ups-header__subtitle">
+          Organiza tu ruta de aprendizaje hacia carreras de ingeniería.
+        </p>
+      </div>
+    </header>
+
+    <!--
+      Contenedor principal de la aplicación.
+      Dentro de este contenedor se ubican los diferentes módulos:
+      - Seguimiento de temas.
+      - Calculadora de metas.
+      - Sección de recursos.
+      - Simulacro de examen.
+    -->
+    <main class="ups-main">
+      <!-- Módulo de Seguimiento de Temas -->
+      <section class="ups-card" id="seguimiento-temas">
+        <header class="ups-card__header">
+          <h2 class="ups-card__title">Seguimiento de Temas Clave</h2>
+          <p class="ups-card__description">
+            Controla tu progreso en las bases necesarias para ingresar a
+            ingeniería.
+          </p>
+        </header>
+
+        <!--
+          Contenedor donde se renderizan dinámicamente los temas de estudio.
+          Cada tema mostrará:
+          - Nombre.
+          - Barra de progreso.
+          - Porcentaje numérico.
+          - Control de entrada para actualizar el progreso.
+        -->
+        <div class="ups-topics" id="topics-container"></div>
+      </section>
+
+      <!-- Módulo de Calculadora de Metas -->
+      <section class="ups-card" id="calculadora-metas">
+        <header class="ups-card__header">
+          <h2 class="ups-card__title">Calculadora de Metas</h2>
+          <p class="ups-card__description">
+            Define tu puntaje objetivo y calcula cuánto te falta para alcanzarlo.
+          </p>
+        </header>
+
+        <!--
+          Formulario sencillo para capturar:
+          - Puntaje objetivo.
+          - Puntaje actual estimado.
+          Al enviar, se calcula la diferencia y se muestra un mensaje de estado.
+        -->
+        <form class="ups-form" id="goals-form">
+          <div class="ups-form__field">
+            <label for="goal-target" class="ups-form__label">
+              Puntaje objetivo (ej. UNI / UNC)
+            </label>
+            <input
+              type="number"
+              id="goal-target"
+              class="ups-form__input"
+              min="0"
+              max="1000"
+              step="1"
+              placeholder="Ejemplo: 700"
+            />
+          </div>
+
+          <div class="ups-form__field">
+            <label for="goal-current" class="ups-form__label">
+              Puntaje actual estimado
+            </label>
+            <input
+              type="number"
+              id="goal-current"
+              class="ups-form__input"
+              min="0"
+              max="1000"
+              step="1"
+              placeholder="Ejemplo: 520"
+            />
+          </div>
+
+          <button type="submit" class="ups-button ups-button--primary">
+            Calcular brecha
+          </button>
+        </form>
+
+        <!--
+          Zona donde se mostrará el resultado del cálculo de la brecha
+          entre el puntaje actual y el objetivo.
+        -->
+        <div class="ups-goals-result" id="goals-result">
+          <p class="ups-goals-result__text">
+            Ingresa tu puntaje objetivo y tu puntaje actual para ver cuánto te falta.
+          </p>
+        </div>
+      </section>
+
+      <!-- Sección de Recursos de Estudio -->
+      <section class="ups-card" id="recursos-estudio">
+        <header class="ups-card__header">
+          <h2 class="ups-card__title">Recursos de Estudio</h2>
+          <p class="ups-card__description">
+            Organiza enlaces importantes, materiales y notas rápidas para tu preparación.
+          </p>
+        </header>
+
+        <!--
+          Formulario para agregar un nuevo recurso de estudio.
+          Cada recurso tiene:
+          - Título descriptivo.
+          - URL opcional.
+          - Nota o comentario corto.
+        -->
+        <form class="ups-form" id="resource-form">
+          <div class="ups-form__field">
+            <label for="resource-title" class="ups-form__label">
+              Título del recurso
+            </label>
+            <input
+              type="text"
+              id="resource-title"
+              class="ups-form__input"
+              placeholder="Ejemplo: Curso de Álgebra básica"
+            />
+          </div>
+
+          <div class="ups-form__field">
+            <label for="resource-url" class="ups-form__label">
+              URL del recurso (opcional)
+            </label>
+            <input
+              type="url"
+              id="resource-url"
+              class="ups-form__input"
+              placeholder="https://..."
+            />
+          </div>
+
+          <div class="ups-form__field">
+            <label for="resource-note" class="ups-form__label">
+              Nota o recordatorio
+            </label>
+            <textarea
+              id="resource-note"
+              class="ups-form__textarea"
+              rows="2"
+              placeholder="Ejemplo: Repasar ejercicios 3 y 4 antes del fin de semana."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="ups-button ups-button--secondary">
+            Agregar recurso
+          </button>
+        </form>
+
+        <!--
+          Contenedor donde se mostrará la lista de recursos almacenados.
+          Cada elemento permitirá:
+          - Abrir el enlace (si tiene URL).
+          - Leer la nota.
+          - Eliminar el recurso de la lista.
+        -->
+        <div class="ups-resources" id="resources-container"></div>
+      </section>
+
+      <!--
+        Módulo de Simulacro de Examen
+        Esta sección permite al estudiante practicar bajo condiciones de tiempo real,
+        con presets de duración, contador de preguntas y alertas al finalizar.
+      -->
+      <section class="ups-card" id="simulacro-examen">
+        <header class="ups-card__header">
+          <h2 class="ups-card__title">Simulacro de Examen</h2>
+          <p class="ups-card__description">
+            Entrena bajo presión de tiempo real, simulando las condiciones de un examen de admisión.
+          </p>
+        </header>
+
+        <!-- Presets de tiempo para configurar rápidamente la duración del simulacro -->
+        <div class="ups-timer__presets">
+          <span class="ups-timer__presets-label">Duración rápida:</span>
+          <button type="button" class="ups-button ups-button--secondary" id="timer-preset-120">
+            120 min (examen general)
+          </button>
+          <button type="button" class="ups-button ups-button--secondary" id="timer-preset-180">
+            180 min (ingeniería)
+          </button>
+        </div>
+
+        <!-- Configuración adicional del simulacro -->
+        <div class="ups-timer__config">
+          <div class="ups-form__field">
+            <label for="timer-custom-minutes" class="ups-form__label">
+              Minutos personalizados (opcional)
+            </label>
+            <input
+              type="number"
+              id="timer-custom-minutes"
+              class="ups-form__input"
+              min="1"
+              max="600"
+              step="1"
+              placeholder="Ejemplo: 150"
+            />
+          </div>
+
+          <div class="ups-form__field">
+            <label for="timer-question-count" class="ups-form__label">
+              Cantidad de preguntas del examen
+            </label>
+            <input
+              type="number"
+              id="timer-question-count"
+              class="ups-form__input"
+              min="1"
+              max="300"
+              step="1"
+              placeholder="Ejemplo: 60"
+            />
+            <p class="ups-timer__per-question" id="timer-per-question">
+              Ingresa la cantidad de preguntas y la duración para ver el tiempo promedio por pregunta.
+            </p>
+          </div>
+        </div>
+
+        <!-- Visualización principal del reloj de simulacro -->
+        <div class="ups-timer__display-wrapper">
+          <div class="ups-timer__display ups-timer__display--idle" id="timer-display">
+            00:00:00
+          </div>
+          <p class="ups-timer__status-text" id="timer-status-text">
+            Configura la duración y presiona "Iniciar simulacro".
+          </p>
+        </div>
+
+        <!-- Controles del temporizador -->
+        <div class="ups-timer__controls">
+          <button type="button" class="ups-button ups-button--primary" id="timer-start">
+            Iniciar simulacro
+          </button>
+          <button type="button" class="ups-button ups-button--secondary" id="timer-pause">
+            Pausar
+          </button>
+          <button type="button" class="ups-button ups-button--secondary" id="timer-reset">
+            Reiniciar
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/app.js"></script>
+    <!--
+      Lógica del temporizador de simulacro de examen.
+      Se mantiene separada en timer.js para una mejor organización del proyecto.
+    -->
+    <script src="js/timer.js"></script>
+  </body>
+</html>
+
